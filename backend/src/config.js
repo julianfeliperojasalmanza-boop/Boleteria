@@ -11,7 +11,7 @@ export const config = {
   port: num(env.PORT, 4000),
   dataDir: env.DATA_DIR || path.join(root, 'data'),
   dbPath: env.DB_PATH || path.join(root, 'data', 'puerta.db'),
-  publicBaseUrl: env.PUBLIC_BASE_URL || 'http://localhost:4000',
+  publicBaseUrl: env.PUBLIC_BASE_URL || env.RENDER_EXTERNAL_URL || 'http://localhost:4000',   // Render la entrega sola
   frontendDir: env.FRONTEND_DIR || path.resolve(root, '..'),   // carpeta principal: index.html + diseno/
   corsOrigins: (env.CORS_ORIGINS || '*').split(',').map(s => s.trim()),
   secret: env.APP_SECRET || 'dev-app-secret-change-me',
