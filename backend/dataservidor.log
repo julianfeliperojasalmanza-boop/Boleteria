@@ -1,0 +1,120 @@
+
+> puerta-backend@0.1.0 seed
+> node --disable-warning=ExperimentalWarning scripts/seed.js
+
+
+Base lista en C:\Proyectos\Boleteria\backend\data\puerta.db
+Organización: Ruido Blanco Producciones S.A.S. (NIT 901458732-8)
+Órdenes pagadas: 319 · boletas vigentes: 766 · recaudo: $280.951.300
+
+Usuarios (contraseña: puerta123):
+  Owner          laura@ruidoblanco.co
+  Admin          andres@ruidoblanco.co
+  Staff          camila@ruidoblanco.co
+  Solo Check-in  puerta2@ruidoblanco.co
+
+Tableros de promotores (GET /api/promoter/me con X-Promoter-Token):
+  Colectivo Caribe Sur     xv9K-faVr50R1m-llDRKe5J7NukRacg0Rizc0tuj-UA
+  Valentina Ospina         JFGL_pht81kjl6TvvnhgnI5umho85cEYg4ZZvm1duWw
+  Metal Bogotá Fanclub     7D0XcXcuxCP-Y6KENbPmnkgr91NjVhsidICl-IW87O4
+  Radio Candela 98.4       3Dr3rYxFU5TZuVLdA3sFxfQOM3HBUQo6yBiNgKNQlBM
+
+ID de la organización: org_Si13SqRbI8VAgA
+
+node:internal/modules/cjs/loader:1459
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Proyectos\Boleteria\backend\srcindex.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)
+    at Module._load (node:internal/modules/cjs/loader:1242:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.14.1
+
+> puerta-backend@0.1.0 seed
+> node --disable-warning=ExperimentalWarning scripts/seed.js
+
+
+Base lista en C:\Proyectos\Boleteria\backend\data\puerta.db
+Organización: Ruido Blanco Producciones S.A.S. (NIT 901458732-8)
+Órdenes pagadas: 319 · boletas vigentes: 766 · recaudo: $280.951.300
+
+Usuarios (contraseña: puerta123):
+  Owner          laura@ruidoblanco.co
+  Admin          andres@ruidoblanco.co
+  Staff          camila@ruidoblanco.co
+  Solo Check-in  puerta2@ruidoblanco.co
+
+Tableros de promotores (GET /api/promoter/me con X-Promoter-Token):
+  Colectivo Caribe Sur     rBllEyb5O-jxwBSgepB5Wek1hFpspxcLYLTRvJuAL_E
+  Valentina Ospina         2m1mey_O6tIGBppqm8QpXBIO9aYQt-z-3UqepKmVYSg
+  Metal Bogotá Fanclub     fwmWT7fnqMYo1HMaDZV984xZFZEyzNpgb9uRg4Gjs-c
+  Radio Candela 98.4       YvfewYHeiB9tfJUt6rFWdmfqacbucIwqyXqwDriiGko
+
+ID de la organización: org_v68ccOY8JpTHcw
+
+node:internal/modules/cjs/loader:1459
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Proyectos\Boleteria\backend\srcindex.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)
+    at Module._load (node:internal/modules/cjs/loader:1242:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.14.1
+
+> puerta-backend@0.1.0 seed
+> node --disable-warning=ExperimentalWarning scripts/seed.js
+
+
+Base lista en C:\Proyectos\Boleteria\backend\data\puerta.db
+Organización: Ruido Blanco Producciones S.A.S. (NIT 901458732-8)
+Órdenes pagadas: 319 · boletas vigentes: 766 · recaudo: $280.951.300
+
+Usuarios (contraseña: puerta123):
+  Owner          laura@ruidoblanco.co
+  Admin          andres@ruidoblanco.co
+  Staff          camila@ruidoblanco.co
+  Solo Check-in  puerta2@ruidoblanco.co
+
+Tableros de promotores (GET /api/promoter/me con X-Promoter-Token):
+  Colectivo Caribe Sur     esviyidRgf0DhvMJ7SJ8SPZ3MNU_p8O0vk6WiVsUqgk
+  Valentina Ospina         LL7iDrYa7Aynd8pab9HV3OieuNLXez3afNmClfJfVCY
+  Metal Bogotá Fanclub     cLOiGAnELLLqkmEPE8kEJCL5EOnij8KcDHKvWULZk4M
+  Radio Candela 98.4       k5cIADP5IS05tAGfgk6GDUeliLgo3N1_D5jVFJQQIew
+
+ID de la organización: org_bARVLh4IMuDRTg
+
+node:internal/modules/cjs/loader:1459
+  throw err;
+  ^
+
+Error: Cannot find module 'C:\Proyectos\Boleteria\backend\srcindex.js'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)
+    at Module._load (node:internal/modules/cjs/loader:1242:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v24.14.1
