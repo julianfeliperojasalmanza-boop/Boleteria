@@ -706,6 +706,7 @@ tr.new td{animation:flash 1.2s}
     <div class="brand"><i aria-hidden="true"></i><b>PUERTA</b><span>boletería</span></div>
     <h1>Inicia sesión</h1>
     <p>Entra con el correo y la contraseña de tu cuenta. El panel muestra solo lo que tu rol permite.</p>
+    <p id="loginDemo" hidden>Modo demostración, sin servidor. Correo: <b>laura</b>, <b>andres</b>, <b>camila</b> o <b>puerta2</b> seguido de <b>@ruidoblanco.co</b> (Owner, Admin, Staff y Solo Check-in). Contraseña: <b>puerta123</b>.</p>
     <label for="lgEmail">Correo</label>
     <input class="input" id="lgEmail" type="email" autocomplete="username" required>
     <label for="lgPass">Contraseña</label>
@@ -1327,18 +1328,53 @@ const TOKEN_KEY = 'puertaToken';
 // Si el panel lo sirve el backend, la API está en el mismo sitio. Si se abrió con doble clic
 // (file://) o desde otro servidor (Live Server, etc.), se usa el backend local en el puerto 4000.
 const LOCAL_API = 'http://localhost:4000/api';
-const OFFLINE_MSG = 'El servidor no está encendido. Haz doble clic en "iniciar.bat" (carpeta Boleteria) o ejecuta "npm start" en la carpeta backend, y vuelve a intentar.';
+const OFFLINE_MSG = 'Se perdió la conexión con el servidor. Recarga la página para seguir en modo demostración.';
 let apiBase = null;
+const quick = url => fetch(url, { signal: AbortSignal.timeout ? AbortSignal.timeout(1500) : undefined });
 async function findApi(){
   if (apiBase) return apiBase;
   if (location.protocol.startsWith('http')){
-    try { const r = await fetch('/api/health'); if (r.ok && (await r.json()).ok) return apiBase = '/api'; } catch {}
+    try { const r = await quick('/api/health'); if (r.ok && (await r.json()).ok) return apiBase = '/api'; } catch {}
   }
-  try { const r = await fetch(LOCAL_API + '/health'); if (r.ok) return apiBase = LOCAL_API; } catch {}
-  throw Object.assign(new Error(OFFLINE_MSG), { status: 0 });
+  try { const r = await quick(LOCAL_API + '/health'); if (r.ok) return apiBase = LOCAL_API; } catch {}
+  // Sin servidor (GitHub Pages, otro computador, doble clic): el panel funciona en modo demostración.
+  $('#loginDemo').hidden = false;
+  return apiBase = 'demo';
+}
+/* Modo demostración: las cuentas de ejemplo se validan en este navegador. No es seguridad real:
+   los datos son los del diseño y nada se guarda en un servidor. */
+const DEMO_HASH = 'd6de3dedf41e244f2d194aa69a8c9b9d3cb4106be20ae438260951a8f665d781'; // sha256('puerta:' + contraseña)
+const DEMO_USERS = {
+  'laura@ruidoblanco.co':   { name:'Laura Restrepo', role:'owner' },
+  'andres@ruidoblanco.co':  { name:'Andrés Mosquera', role:'admin' },
+  'camila@ruidoblanco.co':  { name:'Camila Rentería', role:'staff' },
+  'puerta2@ruidoblanco.co': { name:'Puerta 2, Movistar Arena', role:'checkin' },
+};
+async function sha256(txt){
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+}
+async function demoApi(path, opts){
+  const fail = (m, status) => { throw Object.assign(new Error(m), { status }); };
+  if (path === '/auth/login'){
+    const { email, password } = JSON.parse(opts.body || '{}');
+    let key = String(email).trim().toLowerCase();
+    if (key && !key.includes('@')) key += '@ruidoblanco.co';   // también sirve escribir solo "laura"
+    const u = DEMO_USERS[key];
+    if (!u || await sha256('puerta:' + password) !== DEMO_HASH) fail('Correo o contraseña incorrectos.', 401);
+    return { token: 'demo:' + key };
+  }
+  const t = sessionStorage.getItem(TOKEN_KEY) || '', u = DEMO_USERS[t.slice(5)];
+  if (path === '/auth/logout') return {};
+  if (path === '/auth/me'){
+    if (!t.startsWith('demo:') || !u) fail('Tu sesión terminó. Vuelve a entrar.', 401);
+    return { user: { name: u.name, email: t.slice(5) }, organizations: [{ name: 'Ruido Blanco Producciones S.A.S.', role: u.role }] };
+  }
+  fail('Esta acción necesita el servidor.', 503);
 }
 async function api(path, opts = {}){
   const base = await findApi();
+  if (base === 'demo') return demoApi(path, opts);
   const t = sessionStorage.getItem(TOKEN_KEY);
   let r;
   try { r = await fetch(base + path, { ...opts, headers: { 'Content-Type':'application/json', ...(t ? { Authorization:'Bearer ' + t } : {}) } }); }
@@ -1363,6 +1399,7 @@ function showLogin(msg = ''){
   document.body.classList.add('locked');
   $('#login').hidden = false;
   $('#loginErr').textContent = msg;
+  findApi().catch(() => {});   // muestra las cuentas de prueba si no hay servidor
   setTimeout(() => $('#lgEmail').focus(), 30);
 }
 $('#loginForm').addEventListener('submit', async e => {
