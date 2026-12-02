@@ -5,7 +5,7 @@ API y lógica de negocio de la boletería. Node.js 22.13 o superior, **sin depen
 ```bash
 cd backend
 npm run seed     # crea data/puerta.db con los datos del diseño (borra la base anterior)
-npm start        # http://localhost:4000  (sirve también ../diseno en /)
+npm start        # http://localhost:4000  (sirve también ../index.html en /)
 npm test         # 28 pruebas
 ```
 

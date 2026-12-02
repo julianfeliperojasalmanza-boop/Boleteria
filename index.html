@@ -1992,10 +1992,10 @@ else showLogin();
 document.fonts?.ready.then(() => { syncSeg($('#evFilter')); syncSeg($('#formSeg')); });
 window.addEventListener('resize', () => { renderStubs(); syncSeg($('#evFilter')); syncSeg($('#formSeg')); });
 </script>
-<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.js", "animejs": "./vendor/animejs/anime.esm.min.js" } }</script>
+<script type="importmap">{ "imports": { "three": "./diseno/vendor/three/three.module.js", "animejs": "./diseno/vendor/animejs/anime.esm.min.js" } }</script>
 <script type="module">
-import { showTicket3D } from './js/ticket3d.js';
-import { attachEventsBackground } from './js/events-bg.js';
+import { showTicket3D } from './diseno/js/ticket3d.js';
+import { attachEventsBackground } from './diseno/js/events-bg.js';
 window.Puerta = Object.assign(window.Puerta || {}, { showTicket3D });
 attachEventsBackground(document.getElementById('v-eventos'));
 </script>

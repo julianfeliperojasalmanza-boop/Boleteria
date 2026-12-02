@@ -1,5 +1,5 @@
 /**
- * Datos de ejemplo iguales a los del diseño (diseno/index.html): Ruido Blanco Producciones,
+ * Datos de ejemplo iguales a los del diseño (index.html): Ruido Blanco Producciones,
  * su equipo, Avenged Sevenfold, Kanye West, Travis Scott y Mapalé, promotores y ventas.
  * Las ventas pasan por el flujo real (apartado → checkout → webhook firmado), así que
  * inventario, libro contable, boletas y correos quedan coherentes.

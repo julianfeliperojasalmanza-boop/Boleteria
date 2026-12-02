@@ -81,10 +81,14 @@ function send(res, status, body) {
 }
 
 const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.json': 'application/json', '.ico': 'image/x-icon', '.webp': 'image/webp' };
+// Solo se publican index.html y la carpeta diseno/ (vendor y js); nada de backend/ ni de los datos.
 function serveStatic(req, res, pathname) {
   const base = path.resolve(config.frontendDir);
-  const file = path.resolve(base, '.' + (pathname === '/' ? '/index.html' : decodeURIComponent(pathname)));
-  if (!file.startsWith(base) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return false;
+  let rel;
+  try { rel = pathname === '/' ? '/index.html' : decodeURIComponent(pathname); } catch { return false; }
+  if (rel !== '/index.html' && !rel.startsWith('/diseno/')) return false;
+  const file = path.resolve(base, '.' + rel);
+  if (!file.startsWith(base + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return false;
   res.setHeader('Content-Type', MIME[path.extname(file)] || 'application/octet-stream');
   fs.createReadStream(file).pipe(res);
   return true;
